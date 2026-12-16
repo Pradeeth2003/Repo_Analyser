@@ -1,4 +1,16 @@
 import requests
+import json
+
+def save_report(username, total_repos, total_stars, languages, top_repos):
+
+    report_data={"username":username, "total_repos":total_repos, "total_stars": total_stars, "languages":  languages, "top_repos": top_repos }
+
+
+    filename=f"{username}_report.json"
+
+    with open(filename,"w", encoding="utf-8") as f:
+        json.dump(report_data, f, indent=4)
+        print(f"Report saved to {filename}")
 
 def analyse_github_user(username):
 
@@ -39,13 +51,20 @@ def analyse_github_user(username):
         top_repos= sorted(repos, key=lambda r: r.get("stargazers_count",0), reverse=True)[:3]
 
 
+        top=[]
+
         print(f"\n-----Github Summary for @{username} ---")
         print(f"Total Public Repos: {len(repos)}")
         print(f"Total stars: {total_stars}")
         print(f"Languages used: {languages}")
         print("\nTop 3 Repos:")
         for r in top_repos:
-            print(f" -{r['name']} ({r['stargazers_count']} stars) | {r.get('language', 'N/A')}")
+            top.append(f" -{r['name']} ({r['stargazers_count']} stars) | {r.get('language', 'N/A')}")
+
+        print(top)
+
+        save_report(username, len(repos), total_stars, languages, top)
+
 
     except requests.exceptions.RequestException as e:
         print("Network error:",e)

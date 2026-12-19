@@ -51,7 +51,7 @@ def analyse_github_user(username):
         top_repos= sorted(repos, key=lambda r: r.get("stargazers_count",0), reverse=True)[:3]
 
 
-        top=[]
+        top=[]  # top repos list will be stored in this array
 
         print(f"\n-----Github Summary for @{username} ---")
         print(f"Total Public Repos: {len(repos)}")
